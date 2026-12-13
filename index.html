@@ -1,1 +1,166 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List App | Tanish Makwana</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.app {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 10px 30px #0003;
+}
+
+h1 {
+    text-align: center;
+    color: #6246c7;
+}
+
+.entry {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    padding: 12px;
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+button {
+    padding: 12px;
+    background: #6246c7;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+ul {
+    padding: 0;
+}
+
+li {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+li span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.done {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.delete {
+    background: #e53935;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+    <h1>My To-Do List</h1>
+
+    <div class="entry">
+        <input id="task" placeholder="Enter a task">
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="list"></ul>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+
+function save() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+    render();
+}
+
+function addTask() {
+    let value = document.getElementById("task").value.trim();
+
+    if (!value) return;
+
+    tasks.push({
+        text: value,
+        done: false
+    });
+
+    document.getElementById("task").value = "";
+    save();
+}
+
+function render() {
+    document.getElementById("list").innerHTML = "";
+
+    tasks.forEach((task, i) => {
+        let li = document.createElement("li");
+
+        let check = document.createElement("input");
+        check.type = "checkbox";
+        check.checked = task.done;
+
+        check.onchange = () => {
+            tasks[i].done = check.checked;
+            save();
+        };
+
+        let span = document.createElement("span");
+        span.textContent = task.text;
+
+        if (task.done) {
+            span.className = "done";
+        }
+
+        let del = document.createElement("button");
+        del.textContent = "Delete";
+        del.className = "delete";
+
+        del.onclick = () => {
+            tasks.splice(i, 1);
+            save();
+        };
+
+        li.append(check, span, del);
+        document.getElementById("list").append(li);
+    });
+}
+
+render();
+</script>
+
+</body>
+</html>
+
