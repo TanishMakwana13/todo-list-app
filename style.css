@@ -1,1 +1,200 @@
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #222;
+  min-height: 100vh;
+  padding: 30px 15px;
+}
+
+.app {
+  max-width: 650px;
+  margin: 30px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+}
+
+header {
+  margin-bottom: 25px;
+}
+
+header h1 {
+  font-size: 30px;
+  color: #5b55d9;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #777;
+}
+
+.task-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.task-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+}
+
+.task-input input:focus {
+  border-color: #5b55d9;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+#addBtn {
+  padding: 14px 18px;
+  background: #5b55d9;
+  color: white;
+}
+
+#addBtn:hover {
+  background: #4842bd;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.stats div {
+  flex: 1;
+  background: #f5f4ff;
+  padding: 15px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.stats h3 {
+  color: #5b55d9;
+  font-size: 24px;
+}
+
+.stats p {
+  color: #777;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter {
+  padding: 10px 16px;
+  background: #eee;
+  color: #555;
+}
+
+.filter.active {
+  background: #5b55d9;
+  color: white;
+}
+
+#taskList {
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.task span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.task.completed span {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.task input {
+  width: 18px;
+  height: 18px;
+  accent-color: #5b55d9;
+}
+
+.deleteBtn {
+  background: #ffeaea;
+  color: #d33;
+  padding: 8px 12px;
+}
+
+#emptyMessage {
+  text-align: center;
+  color: #888;
+  padding: 25px 0;
+}
+
+footer {
+  margin-top: 20px;
+  text-align: right;
+}
+
+#clearCompleted {
+  background: #eee;
+  padding: 10px 14px;
+  color: #555;
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 20px;
+    margin: 10px auto;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  .task-input {
+    flex-direction: column;
+  }
+
+  #addBtn {
+    width: 100%;
+  }
+
+  .stats div {
+    padding: 12px 5px;
+  }
+
+  .stats h3 {
+    font-size: 20px;
+  }
+
+  .filters {
+    justify-content: center;
+  }
+}
+
