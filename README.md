@@ -1,35 +1,48 @@
 
-# To-Do List App
+# TaskFlow - Advanced To-Do List App
 
-A responsive task management application built using HTML, CSS, and JavaScript.
+A modern and responsive productivity application built using HTML, CSS, and JavaScript.
 
 ## Features
 
-- Add new tasks
-- Mark tasks as completed
-- Delete individual tasks
-- Filter all, pending, and completed tasks
-- Display task statistics
-- Clear completed tasks
-- Save tasks using browser Local Storage
-- Responsive mobile-friendly design
+- Add, Edit and Delete Tasks
+- Task Priority: High, Medium and Low
+- Task Description
+- Due Date Tracking
+- Overdue Task Detection
+- Search Tasks
+- Filter: All, Pending and Completed
+- Sort by Date, Priority and Name
+- Progress Bar
+- Task Statistics Dashboard
+- Clear Completed Tasks
+- Delete All Tasks
+- Dark and Light Theme
+- LocalStorage Data Persistence
+- Responsive Mobile UI
 
-## Technologies
+## Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
-- Local Storage
+- LocalStorage
 
-## How to Use
+## Project Structure
 
-1. Enter a task in the input field.
-2. Click Add Task.
-3. Mark tasks completed using the checkbox.
-4. Use filters to view different tasks.
-5. Delete tasks when no longer needed.
+- index.html
+- style.css
+- script.js
+- README.md
+
+## How to Run
+
+Open index.html in any modern web browser.
+
+## Data Storage
+
+Tasks are saved locally in the browser using LocalStorage.
 
 ## Author
 
 Tanish Makwana
-
